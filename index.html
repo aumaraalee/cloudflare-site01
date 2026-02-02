@@ -1,10 +1,78 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
-  <title>我的第一个 Cloudflare 网站</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>✨ 我的云上小站</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      color: white;
+      line-height: 1.6;
+      padding: 2rem;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 3rem;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    h1 {
+      font-size: 3.5rem;
+      margin: 1rem 0;
+      background: linear-gradient(to right, #ff8a00, #da1b60);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    p {
+      font-size: 1.2rem;
+      margin: 1.5rem 0;
+      opacity: 0.9;
+    }
+    .link {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.8rem 2rem;
+      background: rgba(255,255,255,0.2);
+      border: 1px solid white;
+      border-radius: 50px;
+      color: white;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .link:hover {
+      background: white;
+      color: #6a11cb;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    footer {
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+    @media (max-width: 600px) {
+      .container { padding: 2rem; }
+      h1 { font-size: 2.5rem; }
+    }
+  </style>
 </head>
 <body>
-  <h1>🎉 Hello from Cloudflare!</h1>
-  <p>这是我在没有服务器的情况下搭建的网站。</p>
+  <div class="container">
+    <h1>🚀 你好，世界！</h1>
+    <p>这是我在 Cloudflare Pages 上搭建的第一个网站</p>
+    <p>无需服务器 · 全球加速 · 自动 HTTPS</p>
+    <a href="https://cloudflare-site01.pages.dev" class="link">访问我的网站</a>
+    <footer>✨ 由 GitHub + Cloudflare Pages 驱动 | 2026</footer>
+  </div>
 </body>
 </html>

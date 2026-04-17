@@ -8,7 +8,7 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
-      background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+      background: linear-gradient(135deg, #0f0c29 0%, #302b63 25%, #24243e 50%, #1a1a2e 75%, #16213e 100%);
       color: white;
       line-height: 1.6;
       padding: 2rem;
@@ -17,15 +17,42 @@
       position: relative;
     }
     
+    /* 动态极光背景 */
+    .aurora {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(ellipse at 20% 30%, rgba(120, 80, 200, 0.3) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 70%, rgba(80, 120, 200, 0.3) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(180, 80, 150, 0.2) 0%, transparent 60%);
+      animation: aurora-shift 15s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    
+    @keyframes aurora-shift {
+      0%, 100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 0.7;
+      }
+      50% {
+        transform: scale(1.1) rotate(5deg);
+        opacity: 1;
+      }
+    }
+    
     /* 星空背景 */
-    .stars, .stars2, .stars3 {
+    .stars, .stars2, .stars3, .stars4 {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 0;
+      z-index: 1;
     }
     
     .stars {
@@ -43,19 +70,119 @@
       animation: twinkle 10s infinite;
     }
     
+    .stars4 {
+      background: transparent;
+      animation: twinkle 8s infinite;
+    }
+    
     @keyframes twinkle {
-      0%, 100% { opacity: 0.3; }
-      50% { opacity: 0.8; }
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    
+    /* 流星效果 */
+    .shooting-star {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 0 20px 5px rgba(255, 255, 255, 0.8), 0 0 40px 10px rgba(255, 255, 255, 0.4);
+      animation: shooting 3s infinite linear;
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0;
+    }
+    
+    .shooting-star::after {
+      content: '';
+      position: absolute;
+      width: 200px;
+      height: 2px;
+      background: linear-gradient(to right, rgba(255,255,255,0.8), transparent);
+      top: 1px;
+      left: 4px;
+      transform-origin: left center;
+    }
+    
+    @keyframes shooting {
+      0% {
+        transform: translate(0, 0) rotate(45deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      30% {
+        transform: translate(300px, 300px) rotate(45deg);
+        opacity: 0;
+      }
+      100% {
+        opacity: 0;
+      }
+    }
+    
+    /* 彩色光晕 */
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(40px);
+      animation: glow-pulse 8s infinite ease-in-out;
+      pointer-events: none;
+      z-index: 2;
+    }
+    
+    .glow1 {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(255, 100, 150, 0.4) 0%, transparent 70%);
+      top: -100px;
+      left: -100px;
+      animation-delay: 0s;
+    }
+    
+    .glow2 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(100, 150, 255, 0.4) 0%, transparent 70%);
+      bottom: -150px;
+      right: -150px;
+      animation-delay: -2s;
+    }
+    
+    .glow3 {
+      width: 250px;
+      height: 250px;
+      background: radial-gradient(circle, rgba(150, 255, 200, 0.3) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      animation-delay: -4s;
+    }
+    
+    @keyframes glow-pulse {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.5;
+      }
+      33% {
+        transform: translate(30px, -20px) scale(1.1);
+        opacity: 0.7;
+      }
+      66% {
+        transform: translate(-20px, 30px) scale(0.9);
+        opacity: 0.6;
+      }
     }
     
     /* 漂浮光点 */
     .floating-orb {
       position: absolute;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+      background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 70%);
       animation: float 15s infinite ease-in-out;
       pointer-events: none;
-      z-index: 1;
+      z-index: 4;
+      box-shadow: 0 0 20px 5px rgba(255, 255, 255, 0.6);
     }
     
     .orb1 {
@@ -103,21 +230,39 @@
       animation-duration: 28s;
     }
     
+    .orb6 {
+      width: 90px;
+      height: 90px;
+      top: 15%;
+      left: 70%;
+      animation-delay: -6s;
+      animation-duration: 24s;
+    }
+    
+    .orb7 {
+      width: 65px;
+      height: 65px;
+      top: 75%;
+      left: 35%;
+      animation-delay: -9s;
+      animation-duration: 26s;
+    }
+    
     @keyframes float {
       0%, 100% {
-        transform: translate(0, 0) scale(1);
+        transform: translate(0, 0) scale(1) rotate(0deg);
         opacity: 0.6;
       }
       25% {
-        transform: translate(30px, -40px) scale(1.1);
+        transform: translate(30px, -40px) scale(1.1) rotate(90deg);
         opacity: 0.8;
       }
       50% {
-        transform: translate(-20px, 20px) scale(0.9);
+        transform: translate(-20px, 20px) scale(0.9) rotate(180deg);
         opacity: 0.5;
       }
       75% {
-        transform: translate(40px, 30px) scale(1.05);
+        transform: translate(40px, 30px) scale(1.05) rotate(270deg);
         opacity: 0.7;
       }
     }
@@ -125,24 +270,44 @@
     /* 闪光粒子 */
     .sparkle {
       position: absolute;
-      width: 4px;
-      height: 4px;
+      width: 6px;
+      height: 6px;
       background: white;
       border-radius: 50%;
       animation: sparkle-animation 3s infinite;
       pointer-events: none;
-      z-index: 2;
+      z-index: 5;
+      box-shadow: 0 0 15px 3px currentColor;
     }
     
     @keyframes sparkle-animation {
       0%, 100% {
-        transform: scale(0);
+        transform: scale(0) rotate(0deg);
         opacity: 0;
       }
       50% {
-        transform: scale(1);
+        transform: scale(1.5) rotate(180deg);
         opacity: 1;
-        box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8);
+        box-shadow: 0 0 20px 5px currentColor, 0 0 40px 10px currentColor;
+      }
+    }
+    
+    /* 彩虹粒子特殊样式 */
+    .sparkle.rainbow {
+      animation: rainbow-sparkle 3s infinite;
+    }
+    
+    @keyframes rainbow-sparkle {
+      0%, 100% {
+        transform: scale(0);
+        opacity: 0;
+        filter: hue-rotate(0deg);
+      }
+      50% {
+        transform: scale(1.5);
+        opacity: 1;
+        filter: hue-rotate(360deg);
+        box-shadow: 0 0 25px 8px currentColor;
       }
     }
     
@@ -202,10 +367,19 @@
   </style>
 </head>
 <body>
+  <!-- 动态极光背景 -->
+  <div class="aurora"></div>
+  
   <!-- 星空背景层 -->
   <div class="stars" id="stars1"></div>
   <div class="stars2" id="stars2"></div>
   <div class="stars3" id="stars3"></div>
+  <div class="stars4" id="stars4"></div>
+  
+  <!-- 彩色光晕 -->
+  <div class="glow-orb glow1"></div>
+  <div class="glow-orb glow2"></div>
+  <div class="glow-orb glow3"></div>
   
   <!-- 漂浮光点 -->
   <div class="floating-orb orb1"></div>
@@ -213,6 +387,11 @@
   <div class="floating-orb orb3"></div>
   <div class="floating-orb orb4"></div>
   <div class="floating-orb orb5"></div>
+  <div class="floating-orb orb6"></div>
+  <div class="floating-orb orb7"></div>
+  
+  <!-- 流星容器 -->
+  <div id="shooting-stars-container"></div>
   
   <!-- 闪光粒子容器 -->
   <div id="sparkles-container"></div>
@@ -235,11 +414,33 @@
       for (let i = 0; i < count; i++) {
         const x = Math.random() * 100;
         const y = Math.random() * 100;
-        const size = Math.random() * 2 + 1;
+        const size = Math.random() * 2.5 + 1;
         const delay = Math.random() * 5;
-        stars += `<div style="position:absolute;left:${x}%;top:${y}%;width:${size}px;height:${size}px;background:white;border-radius:50%;animation:twinkle ${3 + Math.random() * 4}s infinite ${delay}s;"></div>`;
+        const colors = ['#ffffff', '#ffe4e1', '#e6e6fa', '#f0ffff', '#fffacd'];
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        stars += `<div style="position:absolute;left:${x}%;top:${y}%;width:${size}px;height:${size}px;background:${color};border-radius:50%;animation:twinkle ${3 + Math.random() * 4}s infinite ${delay}s;box-shadow:0 0 ${size * 2}px ${size/2}px ${color};"></div>`;
       }
       element.innerHTML = stars;
+    }
+    
+    // 生成流星
+    function createShootingStar() {
+      const container = document.getElementById('shooting-stars-container');
+      if (!container) return;
+      
+      setInterval(() => {
+        const shootingStar = document.createElement('div');
+        shootingStar.className = 'shooting-star';
+        shootingStar.style.left = Math.random() * 100 + '%';
+        shootingStar.style.top = Math.random() * 50 + '%'; // 只在上半部分出现
+        shootingStar.style.animationDelay = Math.random() * 2 + 's';
+        container.appendChild(shootingStar);
+        
+        // 3 秒后移除
+        setTimeout(() => {
+          shootingStar.remove();
+        }, 3000);
+      }, 4000); // 每 4 秒一颗流星
     }
     
     // 生成闪光粒子
@@ -249,24 +450,34 @@
       
       setInterval(() => {
         const sparkle = document.createElement('div');
-        sparkle.className = 'sparkle';
+        const isRainbow = Math.random() > 0.7; // 30% 概率是彩虹粒子
+        sparkle.className = 'sparkle' + (isRainbow ? ' rainbow' : '');
         sparkle.style.left = Math.random() * 100 + '%';
         sparkle.style.top = Math.random() * 100 + '%';
         sparkle.style.animationDelay = Math.random() * 2 + 's';
+        
+        // 随机颜色
+        const colors = ['#ffffff', '#ffd700', '#ff69b4', '#00ffff', '#ff4500', '#7fff00'];
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        sparkle.style.color = color;
+        sparkle.style.background = color;
+        
         container.appendChild(sparkle);
         
         // 3 秒后移除
         setTimeout(() => {
           sparkle.remove();
         }, 3000);
-      }, 300);
+      }, 200);
     }
     
     // 初始化
     document.addEventListener('DOMContentLoaded', () => {
-      createStars('stars1', 50);
-      createStars('stars2', 30);
-      createStars('stars3', 20);
+      createStars('stars1', 80);
+      createStars('stars2', 50);
+      createStars('stars3', 30);
+      createStars('stars4', 40);
+      createShootingStar();
       createSparkles();
     });
   </script>

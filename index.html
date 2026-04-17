@@ -8,12 +8,144 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
-      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
       color: white;
       line-height: 1.6;
       padding: 2rem;
       min-height: 100vh;
+      overflow: hidden;
+      position: relative;
     }
+    
+    /* 星空背景 */
+    .stars, .stars2, .stars3 {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    
+    .stars {
+      background: transparent;
+      animation: twinkle 5s infinite;
+    }
+    
+    .stars2 {
+      background: transparent;
+      animation: twinkle 7s infinite reverse;
+    }
+    
+    .stars3 {
+      background: transparent;
+      animation: twinkle 10s infinite;
+    }
+    
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.8; }
+    }
+    
+    /* 漂浮光点 */
+    .floating-orb {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+      animation: float 15s infinite ease-in-out;
+      pointer-events: none;
+      z-index: 1;
+    }
+    
+    .orb1 {
+      width: 80px;
+      height: 80px;
+      top: 10%;
+      left: 20%;
+      animation-delay: 0s;
+      animation-duration: 20s;
+    }
+    
+    .orb2 {
+      width: 60px;
+      height: 60px;
+      top: 60%;
+      left: 80%;
+      animation-delay: -5s;
+      animation-duration: 25s;
+    }
+    
+    .orb3 {
+      width: 100px;
+      height: 100px;
+      top: 80%;
+      left: 10%;
+      animation-delay: -10s;
+      animation-duration: 30s;
+    }
+    
+    .orb4 {
+      width: 50px;
+      height: 50px;
+      top: 30%;
+      left: 90%;
+      animation-delay: -7s;
+      animation-duration: 22s;
+    }
+    
+    .orb5 {
+      width: 70px;
+      height: 70px;
+      top: 50%;
+      left: 50%;
+      animation-delay: -3s;
+      animation-duration: 28s;
+    }
+    
+    @keyframes float {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.6;
+      }
+      25% {
+        transform: translate(30px, -40px) scale(1.1);
+        opacity: 0.8;
+      }
+      50% {
+        transform: translate(-20px, 20px) scale(0.9);
+        opacity: 0.5;
+      }
+      75% {
+        transform: translate(40px, 30px) scale(1.05);
+        opacity: 0.7;
+      }
+    }
+    
+    /* 闪光粒子 */
+    .sparkle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: white;
+      border-radius: 50%;
+      animation: sparkle-animation 3s infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
+    
+    @keyframes sparkle-animation {
+      0%, 100% {
+        transform: scale(0);
+        opacity: 0;
+      }
+      50% {
+        transform: scale(1);
+        opacity: 1;
+        box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8);
+      }
+    }
+    
     .container {
       max-width: 800px;
       margin: 0 auto;
@@ -23,6 +155,9 @@
       padding: 3rem;
       text-align: center;
       box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      position: relative;
+      z-index: 10;
+      border: 1px solid rgba(255, 255, 255, 0.2);
     }
     h1 {
       font-size: 3.5rem;
@@ -67,6 +202,21 @@
   </style>
 </head>
 <body>
+  <!-- 星空背景层 -->
+  <div class="stars" id="stars1"></div>
+  <div class="stars2" id="stars2"></div>
+  <div class="stars3" id="stars3"></div>
+  
+  <!-- 漂浮光点 -->
+  <div class="floating-orb orb1"></div>
+  <div class="floating-orb orb2"></div>
+  <div class="floating-orb orb3"></div>
+  <div class="floating-orb orb4"></div>
+  <div class="floating-orb orb5"></div>
+  
+  <!-- 闪光粒子容器 -->
+  <div id="sparkles-container"></div>
+  
   <div class="container">
     <h1>🚀 你好，世界！</h1>
     <p>这是我在 Cloudflare Pages 上搭建的第一个网站</p>
@@ -74,5 +224,51 @@
     <a href="https://cloudflare-site01.pages.dev" class="link">访问我的网站</a>
     <footer>✨ 由 GitHub + Cloudflare Pages 驱动 | 2026</footer>
   </div>
+  
+  <script>
+    // 生成星空背景
+    function createStars(elementId, count) {
+      const element = document.getElementById(elementId);
+      if (!element) return;
+      
+      let stars = '';
+      for (let i = 0; i < count; i++) {
+        const x = Math.random() * 100;
+        const y = Math.random() * 100;
+        const size = Math.random() * 2 + 1;
+        const delay = Math.random() * 5;
+        stars += `<div style="position:absolute;left:${x}%;top:${y}%;width:${size}px;height:${size}px;background:white;border-radius:50%;animation:twinkle ${3 + Math.random() * 4}s infinite ${delay}s;"></div>`;
+      }
+      element.innerHTML = stars;
+    }
+    
+    // 生成闪光粒子
+    function createSparkles() {
+      const container = document.getElementById('sparkles-container');
+      if (!container) return;
+      
+      setInterval(() => {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        sparkle.style.left = Math.random() * 100 + '%';
+        sparkle.style.top = Math.random() * 100 + '%';
+        sparkle.style.animationDelay = Math.random() * 2 + 's';
+        container.appendChild(sparkle);
+        
+        // 3 秒后移除
+        setTimeout(() => {
+          sparkle.remove();
+        }, 3000);
+      }, 300);
+    }
+    
+    // 初始化
+    document.addEventListener('DOMContentLoaded', () => {
+      createStars('stars1', 50);
+      createStars('stars2', 30);
+      createStars('stars3', 20);
+      createSparkles();
+    });
+  </script>
 </body>
 </html>
